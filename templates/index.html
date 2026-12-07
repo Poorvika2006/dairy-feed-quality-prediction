@@ -1,0 +1,3160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GauSamriddhi | Feed Quality Assessment</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f7f5;
+    color:#1f2933;
+}
+
+.topbar{
+    background:#fff;
+    border-bottom:1px solid #e3e8e5;
+    padding:18px 6%;
+    display:flex;
+    align-items:center;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#1f7a4d;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.brand-name{
+    font-size:21px;
+    font-weight:700;
+    color:#174d35;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    color:#718078;
+    margin-top:3px;
+}
+
+.container{
+    width:88%;
+    max-width:1100px;
+    margin:auto;
+    padding:42px 0 60px;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.hero h1{
+    font-size:34px;
+    color:#183b2b;
+    margin-bottom:10px;
+}
+
+.choice-section{
+    max-width:850px;
+    margin:0 auto 30px;
+}
+
+.choice-title{
+    text-align:center;
+    color:#214b35;
+    font-size:21px;
+    margin-bottom:20px;
+}
+
+.choice-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.choice-card{
+    background:#fff;
+    border:1px solid #dfe7e2;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
+    box-shadow:0 5px 20px rgba(28,55,40,.05);
+}
+
+.choice-card:hover{
+    transform:translateY(-3px);
+    border-color:#75a989;
+    box-shadow:0 10px 25px rgba(28,55,40,.09);
+}
+
+.choice-icon{
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    background:#e9f6ee;
+    color:#21794c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.choice-card h2{
+    font-size:20px;
+    color:#214b35;
+    margin-bottom:8px;
+}
+
+.choice-card p{
+    font-size:13px;
+    color:#78837d;
+    line-height:1.55;
+}
+
+.workflow{
+    display:none;
+}
+
+.workflow.active{
+    display:block;
+}
+
+.back-button{
+    width:auto;
+    background:transparent;
+    color:#267347;
+    border:1px solid #cbdad0;
+    padding:9px 15px;
+    margin-bottom:18px;
+    font-size:12px;
+}
+
+.back-button:hover{
+    background:#edf7f1;
+    color:#1c673e;
+}
+
+.workflow-title{
+    font-size:25px;
+    color:#1d4631;
+    margin-bottom:6px;
+}
+
+.workflow-description{
+    color:#718078;
+    font-size:13px;
+    margin-bottom:22px;
+}
+
+.input-card{
+    background:#fff;
+    border:1px solid #e2e8e4;
+    border-radius:18px;
+    padding:26px;
+    box-shadow:0 5px 20px rgba(28,55,40,.05);
+    margin-bottom:25px;
+}
+
+.card-header{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:20px;
+}
+
+.card-icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:#edf7f1;
+    color:#21794c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.card-title{
+    font-size:19px;
+    font-weight:700;
+    color:#214b35;
+}
+
+.card-description{
+    color:#78837d;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.sensor-box{
+    border:1px solid #e3e9e5;
+    border-radius:15px;
+    padding:20px;
+    background:#fbfdfc;
+}
+
+.sensor-top{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.sensor-circle{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#e5f4eb;
+    color:#20794b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.sensor-title{
+    font-weight:700;
+    color:#244d38;
+    font-size:15px;
+}
+
+.sensor-text{
+    color:#7b857f;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.progress-area{
+    margin:20px 0;
+}
+
+.progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:#77827c;
+    margin-bottom:8px;
+}
+
+.progress-bar{
+    width:100%;
+    height:8px;
+    background:#e7ece9;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+    background:#2c8b58;
+    border-radius:10px;
+    transition:width .25s ease;
+}
+
+/* The 18 readings are still generated in JavaScript.
+   They are intentionally hidden from the farmer-facing UI. */
+#feedChannels{
+    display:none !important;
+}
+
+button{
+    width:100%;
+    border:none;
+    border-radius:10px;
+    padding:13px 16px;
+    background:#237b4b;
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    background:#1c673e;
+}
+
+button:disabled{
+    background:#9bb7a7;
+    cursor:not-allowed;
+}
+
+.upload-area{
+    display:block;
+    width:100%;
+    min-height:190px;
+    border:2px dashed #cbd8d0;
+    border-radius:15px;
+    padding:30px 20px;
+    text-align:center;
+    background:#fbfdfc;
+    cursor:pointer;
+}
+
+.upload-area:hover{
+    border-color:#6ea985;
+    background:#f8fcf9;
+}
+
+.upload-icon{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#edf7f1;
+    color:#287d50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 12px;
+    font-size:22px;
+}
+
+.upload-title{
+    font-weight:700;
+    color:#315442;
+    margin-bottom:5px;
+    font-size:16px;
+}
+
+.upload-text{
+    font-size:12px;
+    color:#7c8781;
+}
+
+#imageInput{
+    display:none;
+}
+
+.image-preview{
+    display:none;
+    width:100%;
+    max-height:280px;
+    object-fit:contain;
+    border-radius:12px;
+    margin:15px 0;
+    border:1px solid #dfe7e2;
+}
+
+.status{
+    display:none;
+    padding:15px 18px;
+    border-radius:12px;
+    margin-bottom:20px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.status.success{
+    display:block;
+    background:#e8f7ed;
+    border:1px solid #b9e3c6;
+    color:#21643c;
+}
+
+.status.error{
+    display:block;
+    background:#fff0f0;
+    border:1px solid #edc0c0;
+    color:#9a2f2f;
+}
+
+.results{
+    display:none;
+    margin-top:28px;
+}
+
+.results.active{
+    display:block;
+}
+
+.results-title{
+    font-size:22px;
+    color:#1d4631;
+    margin-bottom:16px;
+}
+
+.results-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.result-card{
+    background:#fff;
+    border:1px solid #e2e8e4;
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 5px 20px rgba(28,55,40,.05);
+}
+
+.result-card h3{
+    color:#315442;
+    font-size:16px;
+    margin-bottom:17px;
+}
+
+.result-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #edf1ee;
+}
+
+.result-item:last-child{
+    border-bottom:none;
+}
+
+.result-name{
+    color:#66736c;
+    font-size:13px;
+}
+
+.result-value{
+    font-size:19px;
+    font-weight:700;
+    color:#205d3b;
+}
+
+.result-unit{
+    font-size:12px;
+    color:#78847d;
+    margin-left:3px;
+    font-weight:500;
+}
+
+.indicator-note{
+    margin-top:12px;
+    font-size:11px;
+    color:#8a928d;
+    line-height:1.45;
+}
+
+.mold-normal{
+    color:#237b4b;
+}
+
+.mold-detected{
+    color:#a04435;
+}
+
+.completion{
+    display:none;
+    margin-top:22px;
+    padding:22px;
+    border-radius:16px;
+    background:#e8f7ed;
+    border:1px solid #b9e3c6;
+    text-align:center;
+}
+
+.completion.active{
+    display:block;
+}
+
+.completion-icon{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#fff;
+    color:#267347;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 10px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.completion h3{
+    color:#205d3b;
+    font-size:19px;
+    margin-bottom:6px;
+}
+
+.completion p{
+    color:#52705e;
+    font-size:13px;
+}
+
+.footer{
+    text-align:center;
+    color:#89938d;
+    font-size:11px;
+    margin-top:35px;
+}
+.recommendation-card {
+    display: none;
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid #dfe5df;
+    background: #f8faf8;
+}
+
+.recommendation-card.active {
+    display: block;
+}
+
+.recommendation-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.recommendation-label {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.recommendation-text {
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.recommendation-reasons {
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.recommendation-source {
+    font-size: 13px;
+    opacity: 0.7;
+}
+@media(max-width:800px){
+    .choice-grid,
+    .results-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:28px;
+    }
+}
+
+/* =========================================================
+   LANGUAGE SELECTION
+========================================================= */
+.language-section{
+    max-width:900px;
+    margin:0 auto 30px;
+    text-align:center;
+}
+.language-section h2{
+    color:#214b35;
+    font-size:24px;
+    margin-bottom:8px;
+}
+.language-section p{
+    color:#718078;
+    font-size:13px;
+    margin-bottom:22px;
+}
+.language-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+.language-card{
+    background:#fff;
+    border:1px solid #dfe7e2;
+    border-radius:16px;
+    padding:22px 14px;
+    cursor:pointer;
+    transition:.2s;
+    box-shadow:0 5px 20px rgba(28,55,40,.05);
+}
+.language-card:hover{
+    transform:translateY(-3px);
+    border-color:#75a989;
+}
+.language-card .lang-native{
+    display:block;
+    color:#214b35;
+    font-size:18px;
+    font-weight:700;
+}
+.language-card .lang-english{
+    display:block;
+    color:#7b857f;
+    font-size:11px;
+    margin-top:5px;
+}
+.change-language{
+    display:block;
+    width:auto;
+    margin:0 auto 20px;
+    background:transparent;
+    color:#267347;
+    border:1px solid #cbdad0;
+    padding:9px 15px;
+}
+.change-language:hover{
+    background:#edf7f1;
+    color:#1c673e;
+}
+.user-bar{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#52705e;
+    font-size:12px;
+}
+.logout-button{
+    width:auto;
+    padding:8px 12px;
+    background:transparent;
+    color:#267347;
+    border:1px solid #cbdad0;
+    font-size:11px;
+}
+.logout-button:hover{
+    background:#edf7f1;
+}
+@media(max-width:800px){
+    .language-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:500px){
+    .language-grid{grid-template-columns:1fr;}
+}
+
+
+.dashboard-button{width:auto;padding:8px 12px;background:#237b4b;color:#fff;border:1px solid #237b4b;font-size:11px;}
+.dashboard-button:hover{background:#1c673e;}
+.dashboard-panel{display:none;}
+.dashboard-panel.active{display:block;}
+.dashboard-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;}
+.dashboard-title{font-size:28px;color:#1d4631;}
+.dashboard-subtitle{color:#718078;font-size:13px;margin-top:5px;}
+.dashboard-back{width:auto;background:transparent;color:#267347;border:1px solid #cbdad0;padding:9px 15px;font-size:12px;}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.dashboard-stat{background:#fff;border:1px solid #e2e8e4;border-radius:16px;padding:20px;box-shadow:0 5px 20px rgba(28,55,40,.05);}
+.dashboard-stat-label{font-size:12px;color:#78837d;margin-bottom:8px;}
+.dashboard-stat-value{font-size:28px;font-weight:700;color:#205d3b;}
+.dashboard-card{background:#fff;border:1px solid #e2e8e4;border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(28,55,40,.05);margin-bottom:20px;overflow-x:auto;}
+.dashboard-card h3{color:#315442;font-size:17px;margin-bottom:15px;}
+.profile-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #edf1ee;font-size:13px;}
+.profile-row:last-child{border-bottom:none;}
+.profile-label{color:#78837d;}
+.profile-value{font-weight:700;color:#315442;}
+.history-table{width:100%;border-collapse:collapse;min-width:720px;font-size:12px;}
+.history-table th{text-align:left;color:#66736c;background:#f5f8f6;padding:11px 9px;border-bottom:1px solid #dfe7e2;}
+.history-table td{padding:12px 9px;border-bottom:1px solid #edf1ee;color:#315442;}
+.history-empty{text-align:center;color:#78837d;padding:28px 10px;}
+.history-type{font-weight:700;text-transform:capitalize;}
+@media(max-width:800px){.dashboard-grid{grid-template-columns:1fr;}.dashboard-header{align-items:flex-start;flex-direction:column;}}
+/* =========================================================
+   FEED TRACEABILITY
+========================================================= */
+
+.traceability-section {
+    display: none;
+    margin-top: 24px;
+}
+
+.traceability-section.active {
+    display: block;
+}
+
+.traceability-card {
+    background: #ffffff;
+    border: 1px solid #dfe7e2;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(30, 70, 45, 0.06);
+}
+
+.traceability-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #245b3a;
+    margin-bottom: 7px;
+}
+
+.traceability-description {
+    color: #6f7973;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.traceability-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.traceability-button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: #2d7a4b;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.traceability-button:hover {
+    opacity: 0.92;
+}
+
+.traceability-button.secondary {
+    background: #edf4ef;
+    color: #2d6844;
+    border: 1px solid #cdded3;
+}
+
+.traceability-or {
+    text-align: center;
+    color: #8a938d;
+    font-size: 12px;
+}
+
+.traceability-input-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.traceability-input-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    box-sizing: border-box;
+}
+.traceability-input-row .traceability-button {
+    flex: 0 0 110px;
+}
+
+.traceability-input-row input {
+    flex: 1;
+}
+
+.traceability-input-row input,
+.traceability-field input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d5dfd9;
+    border-radius: 9px;
+    padding: 11px 12px;
+    font-size: 13px;
+    outline: none;
+}
+
+.traceability-input-row input:focus,
+.traceability-field input:focus {
+    border-color: #5b9b72;
+}
+
+.new-batch-form,
+.batch-details {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #e4ebe6;
+}
+
+.traceability-subtitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #315d42;
+    margin-bottom: 7px;
+}
+
+.traceability-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.traceability-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.traceability-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #59665e;
+}
+
+.batch-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.batch-details-grid > div {
+    background: #f7faf8;
+    border: 1px solid #e1e9e4;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.batch-details-grid span {
+    display: block;
+    font-size: 11px;
+    color: #7b857f;
+    margin-bottom: 5px;
+}
+
+.batch-details-grid strong {
+    display: block;
+    font-size: 13px;
+    color: #315d42;
+    word-break: break-word;
+}
+
+@media(max-width: 600px) {
+
+    .traceability-input-row {
+        flex-direction: column;
+    }
+
+    .traceability-form-grid,
+    .batch-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+.traceability-entry-button {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 22px;
+    border: 1px solid #cdded3;
+    border-radius: 10px;
+    background: #edf4ef;
+    color: #2d6844;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.traceability-entry-button:hover {
+    background: #e2eee6;
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">G</div>
+        <div>
+            <div class="brand-name">GauSamriddhi</div>
+            <div class="brand-subtitle">Digital Feed Quality Assessment</div>
+        </div>
+    </div>
+    <div class="user-bar">
+        <span id="welcomeUser"></span>
+        <button class="dashboard-button" onclick="showDashboard()">Dashboard</button>
+        <button class="logout-button" onclick="logoutUser()">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <h1>Feed Quality Assessment</h1>
+</section>
+
+
+<section id="dashboardPanel" class="dashboard-panel">
+    <div class="dashboard-header">
+        <div>
+            <div class="dashboard-title" id="dashboardTitle">Farmer Dashboard</div>
+            <div class="dashboard-subtitle" id="dashboardSubtitle">Your profile and previous scan history</div>
+        </div>
+        <button class="dashboard-back" onclick="closeDashboard()" id="dashboardBackButton">← Back to Scanner</button>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-stat"><div class="dashboard-stat-label" id="totalScansLabel">Total Scans</div><div class="dashboard-stat-value" id="totalScans">0</div></div>
+        <div class="dashboard-stat"><div class="dashboard-stat-label" id="feedScansLabel">Feed Scans</div><div class="dashboard-stat-value" id="feedScans">0</div></div>
+        <div class="dashboard-stat"><div class="dashboard-stat-label" id="silageScansLabel">Silage Scans</div><div class="dashboard-stat-value" id="silageScans">0</div></div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3 id="profileTitle">Farmer Profile</h3>
+        <div class="profile-row"><span class="profile-label" id="profileNameLabel">Name</span><span class="profile-value" id="profileName">—</span></div>
+        <div class="profile-row"><span class="profile-label" id="profilePhoneLabel">Phone</span><span class="profile-value" id="profilePhone">—</span></div>
+        <div class="profile-row"><span class="profile-label" id="profileLanguageLabel">Language</span><span class="profile-value" id="profileLanguage">—</span></div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3 id="historyTitle">Previous Scans</h3>
+        <div id="historyContent"><div class="history-empty">Loading history...</div></div>
+    </div>
+</section>
+
+<section id="languageSection" class="language-section">
+    <h2 id="languageTitle">Choose your language</h2>
+    <p id="languageSubtitle">Select the language you are most comfortable with.</p>
+
+    <div class="language-grid">
+        <div class="language-card" onclick="selectLanguage('hi')">
+            <span class="lang-native">हिन्दी</span>
+            <span class="lang-english">Hindi</span>
+        </div>
+        <div class="language-card" onclick="selectLanguage('kn')">
+            <span class="lang-native">ಕನ್ನಡ</span>
+            <span class="lang-english">Kannada</span>
+        </div>
+        <div class="language-card" onclick="selectLanguage('te')">
+            <span class="lang-native">తెలుగు</span>
+            <span class="lang-english">Telugu</span>
+        </div>
+        <div class="language-card" onclick="selectLanguage('ta')">
+            <span class="lang-native">தமிழ்</span>
+            <span class="lang-english">Tamil</span>
+        </div>
+        <div class="language-card" onclick="selectLanguage('mr')">
+            <span class="lang-native">मराठी</span>
+            <span class="lang-english">Marathi</span>
+        </div>
+        <div class="language-card" onclick="selectLanguage('en')">
+            <span class="lang-native">English</span>
+            <span class="lang-english">English</span>
+        </div>
+    </div>
+</section>
+
+<section id="choiceSection" class="choice-section" style="display:none;">
+    <button class="change-language" onclick="showLanguageSelection()">🌐 Change Language</button>
+    <div class="choice-title">What would you like to assess?</div>
+
+    <div class="choice-grid">
+
+        <div class="choice-card" onclick="selectMode('feed')">
+            <div class="choice-icon">F</div>
+            <h2>Feed Quality</h2>
+            <p></p>
+        </div>
+
+        <div class="choice-card" onclick="selectMode('silage')">
+            <div class="choice-icon">S</div>
+            <h2>Silage Quality</h2>
+            <p></p>
+        </div>
+<button
+    type="button"
+    class="traceability-entry-button"
+    onclick="showTraceability()">
+    Feed Batch Traceability
+</button>
+    </div>
+
+</section>
+
+<div id="status" class="status"></div>
+
+<!-- =========================
+     FEED TRACEABILITY
+========================= -->
+
+<section id="traceabilitySection" class="traceability-section">
+
+    <div class="traceability-card">
+
+        <div class="traceability-title">
+            Feed Batch Traceability
+        </div>
+
+        <p class="traceability-description">
+            Scan the QR code on the feed bag or enter the Batch ID manually.
+        </p>
+
+        <div class="traceability-actions">
+
+            <button
+                type="button"
+                class="traceability-button"
+                onclick="startQRScan()">
+                Scan QR Code
+            </button>
+            <div
+    id="qrScannerContainer"
+    style="display:none; margin-top:15px;">
+
+    <div
+        id="qrReader"
+        style="width:100%;">
+    </div>
+
+    <button
+        type="button"
+        class="traceability-button secondary"
+        onclick="stopQRScan()"
+        style="margin-top:10px;">
+        Close Scanner
+    </button>
+
+</div>
+
+            <div class="traceability-or">
+                or enter Batch ID
+            </div>
+
+            <div class="traceability-input-row">
+
+                <input
+                    id="batchIdInput"
+                    type="text"
+                    placeholder="Example: FEED-2026-001"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    class="traceability-button secondary"
+                    onclick="lookupBatch()">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- New batch form -->
+
+        <div
+            id="newBatchForm"
+            class="new-batch-form"
+            style="display:none;">
+
+            <div class="traceability-subtitle">
+                Batch Not Found
+            </div>
+
+            <p class="traceability-description">
+                Enter the basic details printed on the feed bag.
+            </p>
+
+            <div class="traceability-form-grid">
+
+                <div class="traceability-field">
+                    <label>Manufacturer</label>
+                    <input
+                        id="manufacturerInput"
+                        type="text"
+                        placeholder="Manufacturer name">
+                </div>
+
+                <div class="traceability-field">
+                    <label>Origin</label>
+                    <input
+                        id="originInput"
+                        type="text"
+                        placeholder="State / location">
+                </div>
+
+                <div class="traceability-field">
+                    <label>Manufacturing Date</label>
+                    <input
+                        id="manufacturingDateInput"
+                        type="date">
+                </div>
+
+                <div class="traceability-field">
+                    <label>Expiry Date</label>
+                    <input
+                        id="expiryDateInput"
+                        type="date">
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="traceability-button"
+                onclick="saveNewBatch()">
+                Save Batch Details
+            </button>
+
+        </div>
+
+        <!-- Existing batch details -->
+
+        <div
+            id="batchDetails"
+            class="batch-details"
+            style="display:none;">
+
+            <div class="traceability-subtitle">
+                Batch Details
+            </div>
+
+            <div class="batch-details-grid">
+
+                <div>
+                    <span>Batch ID</span>
+                    <strong id="batchDetailId">—</strong>
+                </div>
+
+                <div>
+                    <span>Manufacturer</span>
+                    <strong id="batchDetailManufacturer">—</strong>
+                </div>
+
+                <div>
+                    <span>Origin</span>
+                    <strong id="batchDetailOrigin">—</strong>
+                </div>
+
+                <div>
+                    <span>Manufacturing Date</span>
+                    <strong id="batchDetailManufacturing">—</strong>
+                </div>
+
+                <div>
+                    <span>Expiry Date</span>
+                    <strong id="batchDetailExpiry">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FEED WORKFLOW
+========================= -->
+
+<section id="feedWorkflow" class="workflow">
+
+    <button class="back-button" onclick="goBack()">
+        ← Change Assessment
+    </button>
+
+    <h2 class="workflow-title">Feed Quality Assessment</h2>
+    <p class="workflow-description">
+        Start the scan to analyze the feed sample.
+    </p>
+
+    <div class="input-card">
+
+        <div class="card-header">
+            <div class="card-icon">S</div>
+            <div>
+                <div class="card-title">Spectral Analysis</div>
+                <div class="card-description">
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="sensor-box">
+
+            <div class="sensor-top">
+                <div class="sensor-circle">S</div>
+
+                <div>
+                    <div class="sensor-title">Sensor acquisition</div>
+                    <div class="sensor-text">
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-area">
+
+                <div class="progress-label">
+                    <span id="feedProgressText">Ready</span>
+                    <span id="feedProgressPercent">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="feedProgressFill" class="progress-fill"></div>
+                </div>
+
+            </div>
+
+            <!-- Hidden. Values are generated and used by the model. -->
+            <div id="feedChannels" aria-hidden="true"></div>
+
+            <button id="feedScanButton" onclick="startFeedScan()">
+                Start Feed Scan
+            </button>
+
+        </div>
+    </div>
+
+
+    <div id="feedResults" class="results">
+
+        <div class="results-title">Assessment Results</div>
+
+        <div class="results-grid">
+
+            <div class="result-card">
+                <h3>Nutritional Analysis</h3>
+
+                <div class="result-item">
+                    <span class="result-name">Crude Protein</span>
+                    <span>
+                        <span id="feedProtein" class="result-value">—</span>
+                        <span class="result-unit">%</span>
+                    </span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-name">Neutral Detergent Fiber</span>
+                    <span>
+                        <span id="feedFDN" class="result-value">—</span>
+                        <span class="result-unit">%</span>
+                    </span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-name">Acid Detergent Fiber</span>
+                    <span>
+                        <span id="feedFDA" class="result-value">—</span>
+                        <span class="result-unit">%</span>
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="result-card">
+                <h3>Quality Indicators</h3>
+
+                <div class="result-item">
+                    <span class="result-name">pH</span>
+                    <span>
+                        <span id="feedPH" class="result-value">—</span>
+                    </span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-name">Aflatoxin</span>
+                    <span>
+                        <span id="feedAflatoxin" class="result-value">—</span>
+                        <span class="result-unit">ppb</span>
+                    </span>
+                </div>
+
+                <div class="indicator-note">
+                </div>
+            </div>
+
+        </div>
+
+        <div id="feedRecommendation" class="recommendation-card">
+            <div class="recommendation-title">
+                Quality Recommendation
+            </div>
+
+            <div id="feedRecommendationLabel"
+                 class="recommendation-label">
+                Review
+            </div>
+
+            <div id="feedRecommendationText"
+                 class="recommendation-text">
+                —
+            </div>
+
+            <div id="feedRecommendationReasons"
+                 class="recommendation-reasons">
+            </div>
+
+            <div id="feedRecommendationSource"
+                 class="recommendation-source">
+            </div>
+        </div>
+
+        <div id="feedCompletion" class="completion">
+
+            <div class="completion-icon">✓</div>
+
+            <h3>Feed Quality Assessment Complete</h3>
+
+            <p>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SILAGE WORKFLOW
+========================= -->
+
+<section id="silageWorkflow" class="workflow">
+
+    <button class="back-button" onclick="goBack()">
+        ← Change Assessment
+    </button>
+
+    <h2 class="workflow-title">Silage Quality Assessment</h2>
+
+    <p class="workflow-description">
+        Upload a silage image for nutritional and visual quality assessment.
+    </p>
+
+
+    <div class="input-card">
+
+        <div class="card-header">
+            <div class="card-icon">M</div>
+
+            <div>
+                <div class="card-title">Silage Inspection</div>
+                <div class="card-description">
+                    Analyze the uploaded silage sample.
+                </div>
+            </div>
+        </div>
+
+
+        <label class="upload-area" for="imageInput">
+
+            <div class="upload-icon">↑</div>
+
+            <div class="upload-title">
+                Upload Silage Image
+            </div>
+
+            <div class="upload-text">
+                
+            </div>
+
+        </label>
+
+
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/png,image/jpeg"
+            onchange="previewImage()"
+        >
+
+
+        <img
+            id="imagePreview"
+            class="image-preview"
+            alt="Silage preview"
+        >
+
+
+        <button
+            id="silageButton"
+            onclick="startSilageAnalysis()"
+            disabled>
+            Analyze Silage Image
+        </button>
+
+    </div>
+
+
+    <div id="silageResults" class="results">
+
+        <div class="results-title">Assessment Results</div>
+
+        <div class="results-grid">
+
+            <div class="result-card" id="silageQualityCard">
+                <h3>Silage Quality</h3>
+
+                <div class="result-item">
+                    <span id="silageLabelBatchId" class="result-name">Batch ID</span>
+                    <span id="silageResultBatchId" class="result-value">—</span>
+                </div>
+
+                <div class="result-item">
+                    <span id="silageLabelProtein" class="result-name">Crude Protein</span>
+                    <span><span id="silageResultProtein" class="result-value">—</span><span class="result-unit">%</span></span>
+                </div>
+
+                <div class="result-item">
+                    <span id="silageLabelFDN" class="result-name">Neutral Detergent Fiber</span>
+                    <span><span id="silageResultFDN" class="result-value">—</span><span class="result-unit">%</span></span>
+                </div>
+
+                <div class="result-item">
+                    <span id="silageLabelPH" class="result-name">pH</span>
+                    <span id="silageResultPH" class="result-value">—</span>
+                </div>
+
+                <div class="result-item">
+                    <span id="silageLabelAflatoxin" class="result-name">Aflatoxin</span>
+                    <span><span id="silageResultAflatoxin" class="result-value">—</span><span class="result-unit">ppb</span></span>
+                </div>
+
+                <div class="indicator-note"></div>
+            </div>
+
+
+            <div class="result-card">
+                <h3>Silage Condition</h3>
+
+                <div class="result-item">
+                    <span class="result-name">Mold Detection</span>
+
+                    <span
+                        id="silageResultMold"
+                        class="result-value">
+                        —
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div id="silageCompletion" class="completion">
+
+            <div class="completion-icon">✓</div>
+
+            <h3>Silage Quality Assessment Complete</h3>
+
+            <p>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="footer">
+    GauSamriddhi • Digital feed quality assessment
+</div>
+
+</main>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+let selectedBatchId = null;
+// =========================================================
+// FEED TRACEABILITY LOGIC
+// =========================================================
+
+function showTraceability() {
+    const section = document.getElementById("traceabilitySection");
+
+    if (section) {
+        section.classList.add("active");
+    }
+}
+
+
+// ---------------------------------------------------------
+// LOOK UP EXISTING BATCH
+// ---------------------------------------------------------
+
+async function lookupBatch() {
+
+    const input =
+        document.getElementById("batchIdInput");
+
+    const batchId =
+        input.value.trim();
+
+    if (!batchId) {
+
+        showStatus(
+            "Please enter a Batch ID.",
+            "error"
+        );
+
+        return;
+    }
+
+    showTraceability();
+
+    document.getElementById("newBatchForm")
+        .style.display = "none";
+
+    document.getElementById("batchDetails")
+        .style.display = "none";
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/feed-products/" +
+                encodeURIComponent(batchId)
+            );
+
+        const data =
+            await response.json();
+
+        if (response.ok && data.success) {
+
+            displayBatchDetails(data.product);
+
+            showStatus(
+                "✓ Feed batch found.",
+                "success"
+            );
+
+            return;
+        }
+
+        if (response.status === 404) {
+
+            document.getElementById("newBatchForm")
+                .style.display = "block";
+
+            showStatus(
+                "Batch not found. Please enter the details from the feed bag.",
+                "success"
+            );
+
+            return;
+        }
+
+        throw new Error(
+            data.error ||
+            "Unable to search for this batch."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        showStatus(
+            "Batch lookup error: " +
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+// ---------------------------------------------------------
+// DISPLAY EXISTING BATCH
+// ---------------------------------------------------------
+
+function displayBatchDetails(product) {
+
+    selectedBatchId = product.batch_id || null;
+    document.getElementById("batchDetailId")
+        .innerText =
+        product.batch_id || "—";
+
+    document.getElementById("batchDetailManufacturer")
+        .innerText =
+        product.manufacturer || "—";
+
+    document.getElementById("batchDetailOrigin")
+        .innerText =
+        product.origin || "—";
+
+    document.getElementById("batchDetailManufacturing")
+        .innerText =
+        product.manufacturing_date || "—";
+
+    document.getElementById("batchDetailExpiry")
+        .innerText =
+        product.expiry_date || "—";
+
+    document.getElementById("newBatchForm")
+        .style.display = "none";
+
+    document.getElementById("batchDetails")
+        .style.display = "block";
+}
+
+
+// ---------------------------------------------------------
+// SAVE NEW BATCH
+// ---------------------------------------------------------
+
+async function saveNewBatch() {
+
+    const batchId =
+        document.getElementById("batchIdInput")
+            .value.trim();
+
+    const manufacturer =
+        document.getElementById("manufacturerInput")
+            .value.trim();
+
+    const origin =
+        document.getElementById("originInput")
+            .value.trim();
+
+    const manufacturingDate =
+        document.getElementById("manufacturingDateInput")
+            .value;
+
+    const expiryDate =
+        document.getElementById("expiryDateInput")
+            .value;
+
+
+    if (!batchId ||
+        !manufacturer ||
+        !origin ||
+        !manufacturingDate ||
+        !expiryDate) {
+
+        showStatus(
+            "Please fill in all batch details.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/feed-products",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        batch_id: batchId,
+
+                        manufacturer:
+                            manufacturer,
+
+                        origin:
+                            origin,
+
+                        manufacturing_date:
+                            manufacturingDate,
+
+                        expiry_date:
+                            expiryDate
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok ||
+            !data.success) {
+
+            throw new Error(
+                data.error ||
+                "Unable to save batch."
+            );
+        }
+
+
+        displayBatchDetails(
+            data.product
+        );
+
+
+        showStatus(
+            "✓ Feed batch saved successfully.",
+            "success"
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        showStatus(
+            "Batch save error: " +
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+// ---------------------------------------------------------
+// QR PLACEHOLDER
+// ---------------------------------------------------------
+
+let qrScanner = null;
+let qrScanStopping = false;
+
+
+// =========================================================
+// START QR SCANNER
+// =========================================================
+
+async function startQRScan() {
+
+    qrScanStopping = false;
+
+    const container =
+        document.getElementById("qrScannerContainer");
+
+    container.style.display = "block";
+
+    showStatus(
+        "Point the camera at the feed bag QR code.",
+        "success"
+    );
+
+    try {
+
+        qrScanner =
+            new Html5Qrcode("qrReader");
+
+        await qrScanner.start(
+
+            {
+                facingMode: "environment"
+            },
+
+            {
+                fps: 10,
+                qrbox: {
+                    width: 250,
+                    height: 250
+                }
+            },
+
+            async function(decodedText) {
+
+                // Prevent multiple QR callbacks from racing while the camera is stopping.
+                if (qrScanStopping) {
+                    return;
+                }
+
+                qrScanStopping = true;
+
+                console.log(
+                    "QR detected:",
+                    decodedText
+                );
+
+                await stopQRScan();
+
+                /*
+                   New QR codes contain complete feed traceability data
+                   as JSON. Older QR codes may still contain only a
+                   Batch ID, so both formats are supported.
+                */
+                let qrData = null;
+
+                try {
+                    qrData = JSON.parse(decodedText.trim());
+                } catch (e) {
+                    qrData = null;
+                }
+
+                if (
+                    qrData &&
+                    typeof qrData === "object" &&
+                    qrData.batch_id
+                ) {
+                    const batchId = String(qrData.batch_id).trim();
+
+                    document.getElementById("batchIdInput")
+                        .value = batchId;
+
+                    /*
+                       Prefill the new-batch form from QR data.
+                       If the batch already exists, lookupBatch() will
+                       display the database record instead.
+                    */
+                    if (qrData.manufacturer) {
+                        document.getElementById("manufacturerInput").value =
+                            qrData.manufacturer;
+                    }
+
+                    if (qrData.origin) {
+                        document.getElementById("originInput").value =
+                            qrData.origin;
+                    }
+
+                    if (qrData.manufacturing_date) {
+                        document.getElementById("manufacturingDateInput").value =
+                            qrData.manufacturing_date;
+                    }
+
+                    if (qrData.expiry_date) {
+                        document.getElementById("expiryDateInput").value =
+                            qrData.expiry_date;
+                    }
+
+                    await lookupBatch();
+
+                    /*
+                       If the batch was not already in the database,
+                       keep the QR-provided details ready in the form.
+                    */
+                    return;
+                }
+
+                /*
+                   Backward compatibility:
+                   QR contains only the Batch ID.
+                */
+                document.getElementById("batchIdInput")
+                    .value = decodedText.trim();
+
+                await lookupBatch();
+
+            },
+
+            function(errorMessage) {
+
+                /*
+                   QR library sends frequent
+                   "not found" messages while scanning.
+                   We intentionally ignore them.
+                */
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "QR scanner error:",
+            error
+        );
+
+        container.style.display = "none";
+
+        showStatus(
+            "Unable to start camera. Please allow camera access or enter the Batch ID manually.",
+            "error"
+        );
+    }
+}
+
+
+// =========================================================
+// STOP QR SCANNER
+// =========================================================
+
+async function stopQRScan() {
+
+    qrScanStopping = true;
+
+    if (qrScanner) {
+
+        try {
+
+            await qrScanner.stop();
+
+        }
+
+        catch (error) {
+
+            console.warn(
+                "QR scanner stop:",
+                error
+            );
+        }
+
+        try {
+
+            qrScanner.clear();
+
+        }
+
+        catch (error) {
+
+            console.warn(
+                "QR scanner clear:",
+                error
+            );
+        }
+
+        qrScanner = null;
+    }
+
+    /* Explicitly release every camera track used by the QR reader.
+       html5-qrcode normally handles this, but stopping the underlying
+       MediaStream as well guarantees that the browser camera indicator
+       turns off after a successful scan or when the scanner is closed. */
+    const qrReader = document.getElementById("qrReader");
+
+    if (qrReader) {
+        qrReader.querySelectorAll("video").forEach(video => {
+            if (video.srcObject) {
+                video.srcObject.getTracks().forEach(track => {
+                    try { track.stop(); } catch (e) {}
+                });
+                video.srcObject = null;
+            }
+            try { video.pause(); } catch (e) {}
+        });
+    }
+
+    /* Also release any camera stream attached directly to a video element. */
+    document.querySelectorAll("video").forEach(video => {
+        if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => {
+                try { track.stop(); } catch (e) {}
+            });
+            video.srcObject = null;
+        }
+    });
+
+    const container =
+        document.getElementById(
+            "qrScannerContainer"
+        );
+
+    if (container) {
+        container.style.display = "none";
+    }
+}
+
+/* =========================================================
+   LANGUAGE SYSTEM
+========================================================= */
+
+const LANGUAGE_TEXT = {
+    en: {
+        title: "Feed Quality Assessment",
+        choose: "What would you like to assess?",
+        feed: "Feed Quality",
+        silage: "Silage Quality",
+        feedDesc: "Analyze the nutritional quality of a feed sample.",
+        silageDesc: "Check silage nutrition and visible mold.",
+        change: "🌐 Change Language",
+        back: "← Change Assessment",
+        feedTitle: "Feed Quality Assessment",
+        feedDesc2: "Start the scan to analyze the feed sample.",
+        silageTitle: "Silage Quality Assessment",
+        silageDesc2: "Upload a silage image for nutritional and visual quality assessment.",
+        startFeed: "Start Feed Scan",
+        analyzeSilage: "Analyze Silage Image",
+        results: "Assessment Results",
+        nutrition: "Nutritional Analysis",
+        indicators: "Quality Indicators",
+        silageQuality: "Silage Quality",
+        condition: "Silage Condition",
+        protein: "Crude Protein",
+        fdn: "Neutral Detergent Fiber",
+        fda: "Acid Detergent Fiber",
+        ph: "pH",
+        aflatoxin: "Aflatoxin",
+        mold: "Mold Detection",
+        upload: "Upload Silage Image",
+        langTitle: "Choose your language",
+        langSub: "Select the language you are most comfortable with."
+    },
+    hi: {
+        title: "चारे की गुणवत्ता जांच",
+        choose: "आप क्या जांचना चाहते हैं?",
+        feed: "चारे की गुणवत्ता",
+        silage: "साइलेज की गुणवत्ता",
+        feedDesc: "चारे के पोषण की जांच करें।",
+        silageDesc: "साइलेज के पोषण और मोल्ड की जांच करें।",
+        change: "🌐 भाषा बदलें",
+        back: "← जांच बदलें",
+        feedTitle: "चारे की गुणवत्ता जांच",
+        feedDesc2: "चारे के नमूने की जांच शुरू करें।",
+        silageTitle: "साइलेज की गुणवत्ता जांच",
+        silageDesc2: "साइलेज की तस्वीर अपलोड करके जांच करें।",
+        startFeed: "चारे की जांच शुरू करें",
+        analyzeSilage: "साइलेज की जांच करें",
+        results: "जांच के परिणाम",
+        nutrition: "पोषण विश्लेषण",
+        indicators: "गुणवत्ता संकेतक",
+        silageQuality: "साइलेज गुणवत्ता",
+        condition: "साइलेज स्थिति",
+        protein: "क्रूड प्रोटीन",
+        fdn: "न्यूट्रल डिटर्जेंट फाइबर",
+        fda: "एसिड डिटर्जेंट फाइबर",
+        ph: "पीएच",
+        aflatoxin: "अफ्लाटॉक्सिन",
+        mold: "मोल्ड पहचान",
+        upload: "साइलेज की तस्वीर अपलोड करें",
+        langTitle: "अपनी भाषा चुनें",
+        langSub: "वह भाषा चुनें जिसमें आप सबसे सहज हैं।"
+    },
+    kn: {
+        title: "ಆಹಾರದ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ",
+        choose: "ನೀವು ಏನನ್ನು ಪರಿಶೀಲಿಸಲು ಬಯಸುತ್ತೀರಿ?",
+        feed: "ಆಹಾರದ ಗುಣಮಟ್ಟ",
+        silage: "ಸೈಲೇಜ್ ಗುಣಮಟ್ಟ",
+        feedDesc: "ಆಹಾರದ ಪೌಷ್ಟಿಕ ಗುಣಮಟ್ಟವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+        silageDesc: "ಸೈಲೇಜ್ ಪೌಷ್ಟಿಕತೆ ಮತ್ತು ಅಚ್ಚನ್ನು ಪರಿಶೀಲಿಸಿ.",
+        change: "🌐 ಭಾಷೆ ಬದಲಿಸಿ",
+        back: "← ಪರಿಶೀಲನೆ ಬದಲಿಸಿ",
+        feedTitle: "ಆಹಾರದ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ",
+        feedDesc2: "ಆಹಾರದ ಮಾದರಿಯ ಪರಿಶೀಲನೆ ಪ್ರಾರಂಭಿಸಿ.",
+        silageTitle: "ಸೈಲೇಜ್ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ",
+        silageDesc2: "ಸೈಲೇಜ್ ಚಿತ್ರದ ಮೂಲಕ ಪರಿಶೀಲಿಸಿ.",
+        startFeed: "ಆಹಾರ ಪರಿಶೀಲನೆ ಪ್ರಾರಂಭಿಸಿ",
+        analyzeSilage: "ಸೈಲೇಜ್ ಪರಿಶೀಲಿಸಿ",
+        results: "ಪರಿಶೀಲನೆ ಫಲಿತಾಂಶಗಳು",
+        nutrition: "ಪೌಷ್ಟಿಕ ವಿಶ್ಲೇಷಣೆ",
+        indicators: "ಗುಣಮಟ್ಟ ಸೂಚಕಗಳು",
+        silageQuality: "ಸೈಲೇಜ್ ಗುಣಮಟ್ಟ",
+        condition: "ಸೈಲೇಜ್ ಸ್ಥಿತಿ",
+        protein: "ಕ್ರೂಡ್ ಪ್ರೋಟೀನ್",
+        fdn: "ನ್ಯೂಟ್ರಲ್ ಡಿಟರ್ಜೆಂಟ್ ಫೈಬರ್",
+        fda: "ಆಸಿಡ್ ಡಿಟರ್ಜೆಂಟ್ ಫೈಬರ್",
+        ph: "pH",
+        aflatoxin: "ಅಫ್ಲಾಟಾಕ್ಸಿನ್",
+        mold: "ಅಚ್ಚು ಪತ್ತೆ",
+        upload: "ಸೈಲೇಜ್ ಚಿತ್ರ ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+        langTitle: "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        langSub: "ನಿಮಗೆ ಆರಾಮದಾಯಕವಾದ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+    },
+    te: {
+        title: "మేత నాణ్యత పరీక్ష",
+        choose: "మీరు ఏమి పరీక్షించాలనుకుంటున్నారు?",
+        feed: "మేత నాణ్యత",
+        silage: "సైలేజ్ నాణ్యత",
+        feedDesc: "మేత పోషక నాణ్యతను పరీక్షించండి.",
+        silageDesc: "సైలేజ్ పోషకాలు మరియు బూజును పరీక్షించండి.",
+        change: "🌐 భాష మార్చండి",
+        back: "← పరీక్ష మార్చండి",
+        feedTitle: "మేత నాణ్యత పరీక్ష",
+        feedDesc2: "మేత నమూనా పరీక్షను ప్రారంభించండి.",
+        silageTitle: "సైలేజ్ నాణ్యత పరీక్ష",
+        silageDesc2: "సైలేజ్ చిత్రాన్ని అప్‌లోడ్ చేసి పరీక్షించండి.",
+        startFeed: "మేత పరీక్ష ప్రారంభించండి",
+        analyzeSilage: "సైలేజ్ పరీక్షించండి",
+        results: "పరీక్ష ఫలితాలు",
+        nutrition: "పోషక విశ్లేషణ",
+        indicators: "నాణ్యత సూచికలు",
+        silageQuality: "సైలేజ్ నాణ్యత",
+        condition: "సైలేజ్ పరిస్థితి",
+        protein: "క్రూడ్ ప్రోటీన్",
+        fdn: "న్యూట్రల్ డిటర్జెంట్ ఫైబర్",
+        fda: "యాసిడ్ డిటర్జెంట్ ఫైబర్",
+        ph: "pH",
+        aflatoxin: "అఫ్లాటాక్సిన్",
+        mold: "బూజు గుర్తింపు",
+        upload: "సైలేజ్ చిత్రం అప్‌లోడ్ చేయండి",
+        langTitle: "మీ భాషను ఎంచుకోండి",
+        langSub: "మీకు సౌకర్యంగా ఉన్న భాషను ఎంచుకోండి."
+    },
+    ta: {
+        title: "தீவன தர மதிப்பீடு",
+        choose: "நீங்கள் எதை மதிப்பிட விரும்புகிறீர்கள்?",
+        feed: "தீவன தரம்",
+        silage: "சைலேஜ் தரம்",
+        feedDesc: "தீவனத்தின் ஊட்டச்சத்து தரத்தை சரிபார்க்கவும்.",
+        silageDesc: "சைலேஜ் ஊட்டச்சத்து மற்றும் பூஞ்சையை சரிபார்க்கவும்.",
+        change: "🌐 மொழியை மாற்றவும்",
+        back: "← மதிப்பீட்டை மாற்றவும்",
+        feedTitle: "தீவன தர மதிப்பீடு",
+        feedDesc2: "தீவன மாதிரி பரிசோதனையை தொடங்கவும்.",
+        silageTitle: "சைலேஜ் தர மதிப்பீடு",
+        silageDesc2: "சைலேஜ் படத்தை பதிவேற்றி பரிசோதிக்கவும்.",
+        startFeed: "தீவன பரிசோதனையை தொடங்கு",
+        analyzeSilage: "சைலேஜ் பரிசோதிக்கவும்",
+        results: "மதிப்பீட்டு முடிவுகள்",
+        nutrition: "ஊட்டச்சத்து பகுப்பாய்வு",
+        indicators: "தர குறியீடுகள்",
+        silageQuality: "சைலேஜ் தரம்",
+        condition: "சைலேஜ் நிலை",
+        protein: "கச்சா புரதம்",
+        fdn: "நியூட்ரல் டிடர்ஜென்ட் ஃபைபர்",
+        fda: "ஆசிட் டிடர்ஜென்ட் ஃபைபர்",
+        ph: "pH",
+        aflatoxin: "அஃப்ளாடாக்சின்",
+        mold: "பூஞ்சை கண்டறிதல்",
+        upload: "சைலேஜ் படத்தை பதிவேற்றவும்",
+        langTitle: "உங்கள் மொழியை தேர்வு செய்யவும்",
+        langSub: "உங்களுக்கு வசதியான மொழியை தேர்வு செய்யவும்."
+    },
+    mr: {
+        title: "चारा गुणवत्ता तपासणी",
+        choose: "आपण काय तपासू इच्छिता?",
+        feed: "चारा गुणवत्ता",
+        silage: "सायलेज गुणवत्ता",
+        feedDesc: "चाऱ्याची पोषण गुणवत्ता तपासा.",
+        silageDesc: "सायलेजचे पोषण आणि बुरशी तपासा.",
+        change: "🌐 भाषा बदला",
+        back: "← तपासणी बदला",
+        feedTitle: "चारा गुणवत्ता तपासणी",
+        feedDesc2: "चारा नमुन्याची तपासणी सुरू करा.",
+        silageTitle: "सायलेज गुणवत्ता तपासणी",
+        silageDesc2: "सायलेजचा फोटो अपलोड करून तपासा.",
+        startFeed: "चारा तपासणी सुरू करा",
+        analyzeSilage: "सायलेज तपासा",
+        results: "तपासणीचे निकाल",
+        nutrition: "पोषण विश्लेषण",
+        indicators: "गुणवत्ता निर्देशक",
+        silageQuality: "सायलेज गुणवत्ता",
+        condition: "सायलेज स्थिती",
+        protein: "क्रूड प्रोटीन",
+        fdn: "न्यूट्रल डिटर्जंट फायबर",
+        fda: "अॅसिड डिटर्जंट फायबर",
+        ph: "pH",
+        aflatoxin: "अॅफ्लाटॉक्सिन",
+        mold: "बुरशी शोध",
+        upload: "सायलेजचा फोटो अपलोड करा",
+        langTitle: "आपली भाषा निवडा",
+        langSub: "आपल्याला सोयीची भाषा निवडा."
+    }
+};
+
+let currentLanguage = "hi";
+
+function setText(selector, value) {
+    const el = document.querySelector(selector);
+    if (el) el.innerText = value;
+}
+
+function applyLanguage(lang) {
+    currentLanguage = lang;
+    const t = LANGUAGE_TEXT[lang] || LANGUAGE_TEXT.hi;
+
+    setText(".hero h1", t.title);
+    setText(".choice-title", t.choose);
+    setText(".choice-card:nth-child(1) h2", t.feed);
+    setText(".choice-card:nth-child(1) p", t.feedDesc);
+    setText(".choice-card:nth-child(2) h2", t.silage);
+    setText(".choice-card:nth-child(2) p", t.silageDesc);
+
+    document.querySelectorAll(".back-button").forEach(el => el.innerText = t.back);
+    document.querySelectorAll(".change-language").forEach(el => el.innerText = t.change);
+
+    setText("#feedWorkflow .workflow-title", t.feedTitle);
+    setText("#feedWorkflow .workflow-description", t.feedDesc2);
+    setText("#silageWorkflow .workflow-title", t.silageTitle);
+    setText("#silageWorkflow .workflow-description", t.silageDesc2);
+
+    setText("#feedScanButton", t.startFeed);
+    setText("#silageButton", t.analyzeSilage);
+    document.querySelectorAll(".results-title").forEach(el => el.innerText = t.results);
+
+    setText("#feedResults .result-card:nth-child(1) h3", t.nutrition);
+    setText("#feedResults .result-card:nth-child(2) h3", t.indicators);
+    setText("#silageResults .result-card:nth-child(1) h3", t.silageQuality);
+    setText("#silageResults .result-card:nth-child(2) h3", t.condition);
+
+    /* Feed result labels */
+    setText("#feedResults .result-card:nth-child(1) .result-item:nth-child(1) .result-name", t.protein);
+    setText("#feedResults .result-card:nth-child(1) .result-item:nth-child(2) .result-name", t.fdn);
+    setText("#feedResults .result-card:nth-child(1) .result-item:nth-child(3) .result-name", t.fda);
+    setText("#feedResults .result-card:nth-child(2) .result-item:nth-child(1) .result-name", t.ph);
+    setText("#feedResults .result-card:nth-child(2) .result-item:nth-child(2) .result-name", t.aflatoxin);
+
+    /* Silage — direct label IDs prevent any row-order shifting. */
+    setText("#silageLabelBatchId", "Batch ID");
+    setText("#silageLabelProtein", t.protein);
+    setText("#silageLabelFDN", t.fdn);
+    setText("#silageLabelPH", t.ph);
+    setText("#silageLabelAflatoxin", t.aflatoxin);
+    setText("#silageResults .result-card:nth-child(2) .result-name", t.mold);
+
+    setText("#languageTitle", t.langTitle);
+    setText("#languageSubtitle", t.langSub);
+    setText(".upload-title", t.upload);
+    setText("#dashboardTitle", lang === "hi" ? "किसान डैशबोर्ड" : lang === "kn" ? "ರೈತ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್" : "Farmer Dashboard");
+    setText("#dashboardSubtitle", lang === "hi" ? "आपकी प्रोफ़ाइल और पिछली जांच" : lang === "kn" ? "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಹಿಂದಿನ ಪರಿಶೀಲನೆಗಳು" : "Your profile and previous scan history");
+    setText("#dashboardBackButton", lang === "hi" ? "← स्कैनर पर वापस जाएं" : lang === "kn" ? "← ಸ್ಕ್ಯಾನರ್‌ಗೆ ಹಿಂತಿರುಗಿ" : "← Back to Scanner");
+    setText("#totalScansLabel", lang === "hi" ? "कुल जांच" : lang === "kn" ? "ಒಟ್ಟು ಪರಿಶೀಲನೆಗಳು" : "Total Scans");
+    setText("#feedScansLabel", lang === "hi" ? "चारा जांच" : lang === "kn" ? "ಆಹಾರ ಪರಿಶೀಲನೆಗಳು" : "Feed Scans");
+    setText("#silageScansLabel", lang === "hi" ? "साइलेज जांच" : lang === "kn" ? "ಸೈಲೇಜ್ ಪರಿಶೀಲನೆಗಳು" : "Silage Scans");
+    setText("#profileTitle", lang === "hi" ? "किसान प्रोफ़ाइल" : lang === "kn" ? "ರೈತ ಪ್ರೊಫೈಲ್" : "Farmer Profile");
+    setText("#historyTitle", lang === "hi" ? "पिछली जांच" : lang === "kn" ? "ಹಿಂದಿನ ಪರಿಶೀಲನೆಗಳು" : "Previous Scans");
+
+    document.documentElement.lang = lang;
+
+    const user = document.getElementById("welcomeUser");
+    if (user && window.currentUserName) {
+        user.innerText = lang === "hi"
+            ? "नमस्ते, " + window.currentUserName
+            : "Welcome, " + window.currentUserName;
+    }
+}
+
+async function selectLanguage(lang) {
+    try {
+        const response = await fetch("/api/language", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({language: lang})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Could not save language.");
+        }
+
+        applyLanguage(lang);
+        document.getElementById("languageSection").style.display = "none";
+        document.getElementById("choiceSection").style.display = "block";
+    } catch (error) {
+        showStatus("Language update failed: " + error.message, "error");
+    }
+}
+
+function showLanguageSelection() {
+    document.getElementById("choiceSection").style.display = "none";
+    document.getElementById("feedWorkflow").classList.remove("active");
+    document.getElementById("silageWorkflow").classList.remove("active");
+    document.getElementById("languageSection").style.display = "block";
+    clearStatus();
+}
+
+async function logoutUser() {
+    try {
+        await fetch("/logout", {method: "POST"});
+    } finally {
+        window.location.href = "/login";
+    }
+}
+
+async function loadUserAndLanguage() {
+    try {
+        const response = await fetch("/api/me");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            window.location.href = "/login";
+            return;
+        }
+
+        window.currentUserName = data.user.name;
+        const lang = data.user.language || "hi";
+        applyLanguage(lang);
+
+        document.getElementById("languageSection").style.display = "none";
+        document.getElementById("choiceSection").style.display = "block";
+    } catch (error) {
+        console.error("Could not load farmer profile:", error);
+    }
+}
+
+
+async function showDashboard() {
+    document.getElementById("languageSection").style.display = "none";
+    document.getElementById("choiceSection").style.display = "none";
+    document.getElementById("feedWorkflow").classList.remove("active");
+    document.getElementById("silageWorkflow").classList.remove("active");
+    document.getElementById("dashboardPanel").classList.add("active");
+    clearStatus();
+    await loadDashboard();
+}
+
+function closeDashboard() {
+    document.getElementById("dashboardPanel").classList.remove("active");
+    document.getElementById("choiceSection").style.display = "block";
+}
+
+function formatHistoryDate(value) {
+    if (!value) return "—";
+    const date = new Date(value.replace(" ", "T") + (value.endsWith("Z") ? "" : "Z"));
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleString();
+}
+
+function renderHistory(history) {
+    const container = document.getElementById("historyContent");
+    if (!history || history.length === 0) {
+        container.innerHTML = '<div class="history-empty">No scans yet. Your completed scans will appear here.</div>';
+        return;
+    }
+    const rows = history.map(item => `
+        <tr>
+            <td>${formatHistoryDate(item.created_at)}</td>
+            <td class="history-type">${item.scan_type || "—"}</td>
+            <td>${item.batch_id || "—"}</td>
+            <td>${item.protein != null ? Number(item.protein).toFixed(2) : "—"}</td>
+            <td>${item.fdn != null ? Number(item.fdn).toFixed(2) : "—"}</td>
+            <td>${item.fda != null ? Number(item.fda).toFixed(2) : "—"}</td>
+            <td>${item.ph != null ? Number(item.ph).toFixed(2) : "—"}</td>
+            <td>${item.aflatoxin != null ? Number(item.aflatoxin).toFixed(0) : "—"}</td>
+            <td>${item.mold_prediction || "—"}</td>
+        </tr>`).join("");
+    container.innerHTML = `
+        <table class="history-table">
+            <thead><tr><th>Date</th><th>Type</th><th>Batch ID</th><th>Protein %</th><th>FDN %</th><th>FDA %</th><th>pH</th><th>Aflatoxin</th><th>Mold</th></tr></thead>
+            <tbody>${rows}</tbody>
+        </table>`;
+}
+
+async function loadDashboard() {
+    try {
+        const [meResponse, historyResponse, statsResponse] = await Promise.all([
+            fetch("/api/me", {cache: "no-store"}),
+            fetch("/api/history", {cache: "no-store"}),
+            fetch("/api/history/stats", {cache: "no-store"})
+        ]);
+
+        const meData = await meResponse.json();
+        const historyData = await historyResponse.json();
+        const statsData = await statsResponse.json();
+
+        if (!meResponse.ok || !meData.success) {
+            window.location.href = "/login";
+            return;
+        }
+
+        if (!historyResponse.ok || !historyData.success) {
+            throw new Error(historyData.error || "Could not load scan history.");
+        }
+
+        if (!statsResponse.ok || !statsData.success) {
+            throw new Error(statsData.error || "Could not load dashboard statistics.");
+        }
+
+        const user = meData.user || {};
+        const history = historyData.history || [];
+        const stats = statsData.stats || {};
+        document.getElementById("profileName").innerText = user.name || "—";
+        document.getElementById("profilePhone").innerText = user.phone || "—";
+        document.getElementById("profileLanguage").innerText = user.language || "—";
+        document.getElementById("totalScans").innerText =
+            Number(stats.total_scans || 0);
+
+        document.getElementById("feedScans").innerText =
+            Number(stats.feed_scans || 0);
+
+        document.getElementById("silageScans").innerText =
+            Number(stats.silage_scans || 0);
+        renderHistory(history);
+    } catch (error) {
+        document.getElementById("historyContent").innerHTML = `<div class="history-empty">Could not load history: ${error.message}</div>`;
+    }
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+function showStatus(message, type) {
+
+    const status = document.getElementById("status");
+
+    status.innerText = message;
+    status.className = "status " + type;
+}
+
+
+function clearStatus() {
+
+    const status = document.getElementById("status");
+
+    status.className = "status";
+    status.innerText = "";
+}
+
+
+/* =========================================================
+   MODE SELECTION
+========================================================= */
+
+function selectMode(mode) {
+
+    clearStatus();
+
+    document.getElementById("choiceSection").style.display = "none";
+
+    document.getElementById("feedWorkflow")
+        .classList.remove("active");
+
+    document.getElementById("silageWorkflow")
+        .classList.remove("active");
+
+    if (mode === "feed") {
+
+        document.getElementById("feedWorkflow")
+            .classList.add("active");
+
+    }
+
+    if (mode === "silage") {
+
+        document.getElementById("silageWorkflow")
+            .classList.add("active");
+
+    }
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+function goBack() {
+
+    clearStatus();
+
+    document.getElementById("choiceSection").style.display = "block";
+
+    document.getElementById("feedWorkflow")
+        .classList.remove("active");
+
+    document.getElementById("silageWorkflow")
+        .classList.remove("active");
+
+    document.getElementById("feedResults")
+        .classList.remove("active");
+
+    document.getElementById("silageResults")
+        .classList.remove("active");
+
+    document.getElementById("feedCompletion")
+        .classList.remove("active");
+
+    document.getElementById("silageCompletion")
+        .classList.remove("active");
+}
+
+
+/* =========================================================
+   18 CHANNEL GENERATION
+========================================================= */
+
+/*
+   These are the 18 spectral channel positions used by the
+   prototype acquisition simulation.
+
+   The trained GRU receives 18 sensor intensity values.
+   The wavelength positions are kept internally and are
+   not displayed as blocks in the UI.
+*/
+
+const channelWavelengths = [
+    410, 435, 460, 485, 510, 535,
+    560, 585, 610, 645, 680, 705,
+    730, 760, 810, 860, 900, 940
+];
+
+/*
+   The trained GRU expects 18 channels at the wavelengths above.
+   Sensor intensities are generated by the backend using the same
+   scaler/distribution used by the trained prototype.
+   Do not generate a second, unrelated spectrum in the browser.
+*/
+
+
+/* =========================================================
+   FEED SCAN
+========================================================= */
+
+async function startFeedScan() {
+
+    const button =
+        document.getElementById("feedScanButton");
+
+    const progressFill =
+        document.getElementById("feedProgressFill");
+
+    const progressText =
+        document.getElementById("feedProgressText");
+
+    const progressPercent =
+        document.getElementById("feedProgressPercent");
+
+    const results =
+        document.getElementById("feedResults");
+
+    const completion =
+        document.getElementById("feedCompletion");
+
+    
+    button.disabled = true;
+    button.innerText = "Scanning...";
+
+    results.classList.remove("active");
+    completion.classList.remove("active");
+
+    progressFill.style.width = "0%";
+    progressPercent.innerText = "0%";
+    progressText.innerText = "Starting scan...";
+
+    clearStatus();
+
+
+    /*
+       Ask the backend for a fresh 18-channel sensor reading set.
+       This keeps the frontend aligned with the scaler and wavelength
+       distribution used by the trained GRU.
+    */
+    let sensorReadings = null;
+
+    try {
+        const sensorResponse =
+            await fetch("/scan/feed", {
+                method: "POST"
+            });
+
+        const sensorData =
+            await sensorResponse.json();
+
+        if (!sensorResponse.ok || !sensorData.success ||
+            !Array.isArray(sensorData.sensor_readings) ||
+            sensorData.sensor_readings.length !== 18) {
+            throw new Error(
+                sensorData.error ||
+                "Unable to acquire feed sensor readings."
+            );
+        }
+
+        sensorReadings = sensorData.sensor_readings;
+
+    } catch (error) {
+        console.error("Sensor acquisition error:", error);
+
+        showStatus(
+            "Feed sensor acquisition error: " + error.message,
+            "error"
+        );
+
+        button.disabled = false;
+        button.innerText = "Start Feed Scan";
+        progressText.innerText = "Acquisition failed";
+        return;
+    }
+
+
+    /*
+       Animate the acquisition process.
+       The individual values are not displayed.
+    */
+
+    for (let i = 0; i < 18; i++) {
+
+        const percent =
+            Math.round(((i + 1) / 18) * 100);
+
+        progressFill.style.width =
+            percent + "%";
+
+        progressPercent.innerText =
+            percent + "%";
+
+        progressText.innerText =
+            "Acquiring channel " +
+            (i + 1) +
+            " of 18...";
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 100)
+        );
+    }
+
+
+    progressText.innerText =
+        "Processing feed spectrum...";
+
+
+    try {
+
+        /*
+           IMPORTANT:
+           Use the endpoint already implemented in app.py:
+               POST /predict/protein
+
+           Do NOT use /scan/feed.
+        */
+        // The backend generates the correct 18-channel sensor input
+        // using the same wavelength order and scaler used during training.
+        const response =
+            await fetch(
+                "/predict/protein",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+    sensor_readings:
+        sensorReadings,
+
+    batch_id:
+        selectedBatchId
+})
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error ||
+                "Feed prediction failed."
+            );
+        }
+
+
+        /*
+           Display predictions from the trained GRU.
+        */
+
+        document.getElementById("feedProtein")
+            .innerText =
+            Number(data.prediction.Protein)
+                .toFixed(2);
+
+        document.getElementById("feedFDN")
+            .innerText =
+            Number(data.prediction.FDN)
+                .toFixed(2);
+
+        document.getElementById("feedFDA")
+            .innerText =
+            Number(data.prediction.FDA)
+                .toFixed(2);
+
+        const feedPH = document.getElementById("feedPH");
+        const feedAflatoxin = document.getElementById("feedAflatoxin");
+
+        if (feedPH) {
+            feedPH.innerText = data.pH != null ? Number(data.pH).toFixed(2) : "—";
+        }
+
+        if (feedAflatoxin) {
+            feedAflatoxin.innerText = data.Aflatoxin != null ? Number(data.Aflatoxin).toFixed(0) : "—";
+        }
+                const recommendation = data.recommendation;
+
+if (recommendation) {
+    const label = document.getElementById("feedRecommendationLabel");
+    const text = document.getElementById("feedRecommendationText");
+    const reasons = document.getElementById("feedRecommendationReasons");
+    const source = document.getElementById("feedRecommendationSource");
+    const card = document.getElementById("feedRecommendation");
+
+    if (label) {
+        label.innerText = recommendation.label || "Review";
+    }
+
+    if (text) {
+        text.innerText = recommendation.recommendation || "";
+    }
+
+    if (reasons) {
+        reasons.innerHTML = "";
+
+        if (Array.isArray(recommendation.reasons)) {
+            recommendation.reasons.forEach(reason => {
+                const item = document.createElement("div");
+                item.innerText = "• " + reason;
+                reasons.appendChild(item);
+            });
+        }
+    }
+
+    if (source) {
+        source.innerText =
+            recommendation.source
+                ? "Reference: " + recommendation.source
+                : "";
+    }
+
+    if (card) {
+        card.classList.add("active");
+    }
+}
+
+/*
+           Prototype indicators.
+           These are NOT generated by the GRU.
+           They are shown separately from the trained
+           nutritional prediction.
+        */
+
+        
+
+
+        document.getElementById("feedPH")
+            .innerText = data.pH != null ? Number(data.pH).toFixed(2) : "—";
+
+        document.getElementById("feedAflatoxin")
+            .innerText = data.Aflatoxin != null ? data.Aflatoxin : "—";
+
+
+        progressText.innerText =
+            "Analysis complete";
+
+        progressFill.style.width = "100%";
+        progressPercent.innerText = "100%";
+
+        results.classList.add("active");
+        completion.classList.add("active");
+
+        showStatus(
+            "✓ Feed analysis completed successfully.",
+            "success"
+        );
+
+        /* Keep the existing Feed voice behavior, but start it after the UI is visible. */
+        await speakPrediction(data.prediction);
+
+        button.disabled = false;
+        button.innerText = "Run New Feed Scan";
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        progressText.innerText =
+            "Analysis failed";
+
+        showStatus(
+            "Feed analysis error: " +
+            error.message,
+            "error"
+        );
+
+        button.disabled = false;
+        button.innerText = "Start Feed Scan";
+    }
+}
+
+
+/* =========================================================
+   IMAGE PREVIEW
+========================================================= */
+
+function previewImage() {
+
+    const input =
+        document.getElementById("imageInput");
+
+    const preview =
+        document.getElementById("imagePreview");
+
+    const button =
+        document.getElementById("silageButton");
+
+
+    if (!input.files || !input.files[0]) {
+
+        preview.style.display = "none";
+        button.disabled = true;
+
+        return;
+    }
+
+
+    preview.src =
+        URL.createObjectURL(input.files[0]);
+
+    preview.style.display = "block";
+
+    button.disabled = false;
+}
+
+
+/* =========================================================
+   SILAGE ANALYSIS
+========================================================= */
+
+
+async function startSilageAnalysis() {
+
+
+    const input =
+        document.getElementById("imageInput");
+
+    const button =
+        document.getElementById("silageButton");
+
+
+    if (!input.files || !input.files[0]) {
+
+        showStatus(
+            "Please select a silage image first.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    button.disabled = true;
+    button.innerText = "Analyzing Silage...";
+
+    clearStatus();
+
+
+    try {
+
+        /*
+           STEP 1:
+           Send image to the trained mold model.
+        */
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "image",
+            input.files[0]
+        );
+
+
+        const moldResponse =
+            await fetch(
+                "/predict/mold",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        const moldData =
+            await moldResponse.json();
+
+
+        if (!moldResponse.ok ||
+            !moldData.success) {
+
+            throw new Error(
+                moldData.error ||
+                "Mold analysis failed."
+            );
+        }
+
+
+        /*
+           STEP 2:
+           Generate a fresh 18-channel reading set
+           and send it to the trained GRU.
+        */
+
+
+        const feedResponse =
+            await fetch(
+                "/predict/protein",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        scan_type: "silage"
+                    })
+                }
+            );
+
+
+        const feedData =
+            await feedResponse.json();
+
+
+        if (!feedResponse.ok ||
+            !feedData.success) {
+
+            throw new Error(
+                feedData.error ||
+                "Nutritional analysis failed."
+            );
+        }
+
+
+        /*
+           STEP 3:
+           Display trained nutritional predictions.
+        */
+
+        const silageBatchId = feedData.batch_id || "—";
+        const silageBatchElement = document.getElementById("silageResultBatchId");
+        if (silageBatchElement) {
+            silageBatchElement.innerText = silageBatchId;
+        }
+
+        document.getElementById("silageResultProtein")
+            .innerText =
+            Number(feedData.prediction.Protein)
+                .toFixed(2);
+
+        document.getElementById("silageResultFDN")
+            .innerText =
+            Number(feedData.prediction.FDN)
+                .toFixed(2);
+
+
+        /* Use the backend-generated quality indicators. */
+        const silagePH = feedData.pH;
+        const silageAflatoxin = feedData.Aflatoxin;
+
+        document.getElementById("silageResultPH")
+            .innerText = silagePH != null ? Number(silagePH).toFixed(2) : "—";
+
+        document.getElementById("silageResultAflatoxin")
+            .innerText = silageAflatoxin != null ? Number(silageAflatoxin).toFixed(0) : "—";
+
+
+        // Save the completed silage indicators onto the scan row.
+        await fetch("/history/silage", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                batch_id: silageBatchId,
+                pH: silagePH,
+                Aflatoxin: silageAflatoxin,
+                Mold: moldData.prediction.prediction,
+                MoldConfidence: moldData.prediction.confidence
+            })
+        });
+
+
+        /*
+           STEP 4:
+           Display mold result from MobileNetV3.
+        */
+
+        const prediction =
+            moldData.prediction;
+
+        const moldElement =
+            document.getElementById("silageResultMold");
+
+
+        if (prediction.prediction === "normal") {
+
+            moldElement.innerText = "Normal";
+            moldElement.className =
+                "result-value mold-normal";
+
+        }
+
+        else {
+
+            moldElement.innerText =
+                "Mold detected";
+
+            moldElement.className =
+                "result-value mold-detected";
+        }
+
+
+        /*
+           Hindi voice result for silage.
+        */
+
+        await speakSilagePrediction({
+            Protein: feedData.prediction.Protein,
+            FDN: feedData.prediction.FDN,
+            Mold: prediction.prediction,
+            MoldConfidence: prediction.confidence
+        });
+
+
+        /*
+           STEP 5:
+           Complete assessment.
+        */
+
+    
+        document.getElementById("silageResults")
+            .classList.add("active");
+
+        document.getElementById("silageCompletion")
+            .classList.add("active");
+
+
+        showStatus(
+            "✓ Silage analysis completed successfully.",
+            "success"
+        );
+
+
+        button.innerText =
+            "Analyze Another Image";
+
+        button.disabled = false;
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        showStatus(
+            "Silage analysis error: " +
+            error.message,
+            "error"
+        );
+
+        button.disabled = false;
+
+        button.innerText =
+            "Analyze Silage Image";
+    }
+}
+
+async function speakTextInSelectedLanguage(text) {
+    // V1 voice scope:
+    // Hindi   -> backend Piper
+    // Kannada -> backend MMS
+    // English -> browser/native voice
+    // Telugu/Tamil/Marathi -> text only
+
+    if (currentLanguage === "en") {
+        if ("speechSynthesis" in window) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "en-IN";
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+            return true;
+        }
+        return false;
+    }
+
+    return null;
+}
+
+
+async function speakPrediction(prediction) {
+    const messages = {
+        en: `Your feed has ${Number(prediction.Protein).toFixed(1)} percent protein, ${Number(prediction.FDN).toFixed(1)} percent FDN and ${Number(prediction.FDA).toFixed(1)} percent FDA.`,
+        kn: `ನಿಮ್ಮ ಆಹಾರದಲ್ಲಿ ಪ್ರೋಟೀನ್ ${Number(prediction.Protein).toFixed(1)} ಶೇಕಡಾ, ಎಫ್ ಡಿ ಎನ್ ${Number(prediction.FDN).toFixed(1)} ಶೇಕಡಾ ಮತ್ತು ಎಫ್ ಡಿ ಎ ${Number(prediction.FDA).toFixed(1)} ಶೇಕಡಾ ಇದೆ.`,
+        te: `మీ మేతలో ప్రోటీన్ ${Number(prediction.Protein).toFixed(1)} శాతం, ఎఫ్ డి ఎన్ ${Number(prediction.FDN).toFixed(1)} శాతం మరియు ఎఫ్ డి ఎ ${Number(prediction.FDA).toFixed(1)} శాతం ఉంది.`,
+        ta: `உங்கள் தீவனத்தில் புரதம் ${Number(prediction.Protein).toFixed(1)} சதவீதம், எஃப் டி என் ${Number(prediction.FDN).toFixed(1)} சதவீதம் மற்றும் எஃப் டி ஏ ${Number(prediction.FDA).toFixed(1)} சதவீதம் உள்ளது.`,
+        mr: `तुमच्या चाऱ्यामध्ये प्रथिने ${Number(prediction.Protein).toFixed(1)} टक्के, एफ डी एन ${Number(prediction.FDN).toFixed(1)} टक्के आणि एफ डी ए ${Number(prediction.FDA).toFixed(1)} टक्के आहे.`
+    };
+
+    // Telugu / Tamil / Marathi: text only in V1.
+    if (currentLanguage === "te" ||
+        currentLanguage === "ta" ||
+        currentLanguage === "mr") {
+        return;
+    }
+
+    // English: browser/native voice.
+    if (currentLanguage === "en") {
+        await speakTextInSelectedLanguage(messages.en);
+        return;
+    }
+
+    // Hindi / Kannada: local backend TTS.
+    try {
+        const response = await fetch("/voice/speak", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                Protein: prediction.Protein,
+                FDN: prediction.FDN,
+                FDA: prediction.FDA,
+                language: currentLanguage
+            })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+            console.error("Voice error:", data.error);
+            return;
+        }
+
+        const audio = new Audio("/voice/audio/" + data.audio_file);
+        await audio.play();
+
+    } catch (error) {
+        console.error("Voice playback failed:", error);
+    }
+}
+
+
+async function speakSilagePrediction(prediction) {
+    const messages = {
+        en: `Your silage has ${Number(prediction.Protein).toFixed(1)} percent protein and ${Number(prediction.FDN).toFixed(1)} percent FDN. ${prediction.Mold === "normal" ? "Mold was not detected." : "Mold was detected."}`,
+        kn: `ನಿಮ್ಮ ಸೈಲೇಜ್‌ನಲ್ಲಿ ಪ್ರೋಟೀನ್ ${Number(prediction.Protein).toFixed(1)} ಶೇಕಡಾ ಮತ್ತು ಎಫ್ ಡಿ ಎನ್ ${Number(prediction.FDN).toFixed(1)} ಶೇಕಡಾ ಇದೆ. ${prediction.Mold === "normal" ? "ಅಚ್ಚು ಪತ್ತೆಯಾಗಿಲ್ಲ." : "ಅಚ್ಚು ಪತ್ತೆಯಾಗಿದೆ."}`,
+        te: `మీ సైలేజ్‌లో ప్రోటీన్ ${Number(prediction.Protein).toFixed(1)} శాతం మరియు ఎఫ్ డి ఎన్ ${Number(prediction.FDN).toFixed(1)} శాతం ఉంది. ${prediction.Mold === "normal" ? "బూజు కనిపించలేదు." : "బూజు కనిపించింది."}`,
+        ta: `உங்கள் சைலேஜில் புரதம் ${Number(prediction.Protein).toFixed(1)} சதவீதம் மற்றும் எஃப் டி என் ${Number(prediction.FDN).toFixed(1)} சதவீதம் உள்ளது. ${prediction.Mold === "normal" ? "பூஞ்சை கண்டறியப்படவில்லை." : "பூஞ்சை கண்டறியப்பட்டது."}`,
+        mr: `तुमच्या सायलेजमध्ये प्रथिने ${Number(prediction.Protein).toFixed(1)} टक्के आणि एफ डी एन ${Number(prediction.FDN).toFixed(1)} टक्के आहे. ${prediction.Mold === "normal" ? "बुरशी आढळली नाही." : "बुरशी आढळली."}`
+    };
+
+    // Telugu / Tamil / Marathi: text only in V1.
+    if (currentLanguage === "te" ||
+        currentLanguage === "ta" ||
+        currentLanguage === "mr") {
+        return;
+    }
+
+    // English: browser/native voice.
+    if (currentLanguage === "en") {
+        await speakTextInSelectedLanguage(messages.en);
+        return;
+    }
+
+    // Hindi / Kannada: local backend TTS.
+    try {
+        const response = await fetch("/voice/speak-silage", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                Protein: prediction.Protein,
+                FDN: prediction.FDN,
+                Mold: prediction.Mold,
+                MoldConfidence: prediction.MoldConfidence,
+                language: currentLanguage
+            })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+            console.error("Silage voice error:", data.error);
+            return;
+        }
+
+        const audio = new Audio("/voice/audio/" + data.audio_file);
+        await audio.play();
+
+    } catch (error) {
+        console.error("Voice playback failed:", error);
+    }
+}
+
+
+window.addEventListener("DOMContentLoaded", loadUserAndLanguage);
+</script>
+
+</body>
+</html>

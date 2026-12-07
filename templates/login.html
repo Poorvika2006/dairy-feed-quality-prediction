@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GauSamriddhi | Login</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7f5;color:#1f2933;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.card{width:100%;max-width:430px;background:#fff;border:1px solid #dfe7e2;border-radius:22px;padding:34px;box-shadow:0 12px 35px rgba(28,55,40,.08)}.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.icon{width:46px;height:46px;border-radius:13px;background:#1f7a4d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}.name{font-size:22px;font-weight:700;color:#174d35}.sub{font-size:12px;color:#718078;margin-top:3px}.title{font-size:25px;color:#183b2b;margin-bottom:7px}.desc{font-size:13px;color:#718078;margin-bottom:25px}.field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:600;color:#355542;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid #d4dfd8;border-radius:11px;font-size:14px;outline:none}.field input:focus{border-color:#5a9a76}.btn{width:100%;padding:13px;border:0;border-radius:11px;background:#1f7a4d;color:white;font-size:15px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.6}.error{display:none;background:#fff1f0;color:#b42318;border:1px solid #f0c8c4;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:15px}.switch{text-align:center;margin-top:20px;font-size:13px;color:#718078}.switch a{color:#1f7a4d;font-weight:700;text-decoration:none}.hint{margin-top:22px;text-align:center;font-size:11px;color:#9aa59f}</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><div class="icon">G</div><div><div class="name">GauSamriddhi</div><div class="sub">Digital Feed Quality Assessment</div></div></div>
+  <div class="title">Welcome back</div>
+  <div class="desc">Login to access your feed scans and farmer dashboard.</div>
+  <div id="error" class="error"></div>
+  <form id="loginForm">
+    <div class="field"><label>Phone Number</label><input id="phone" type="tel" placeholder="Enter phone number" required></div>
+    <div class="field"><label>Password</label><input id="password" type="password" placeholder="Enter password" required></div>
+    <button class="btn" id="btn" type="submit">Login</button>
+  </form>
+  <div class="switch">New farmer? <a href="/signup">Create an account</a></div>
+</div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{e.preventDefault(); const error=document.getElementById('error'); const btn=document.getElementById('btn'); error.style.display='none'; btn.disabled=true; btn.textContent='Logging in...'; try{const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:document.getElementById('phone').value,password:document.getElementById('password').value})}); const d=await r.json(); if(!r.ok||!d.success) throw new Error(d.error||'Login failed.'); window.location.href='/';}catch(err){error.textContent=err.message;error.style.display='block';btn.disabled=false;btn.textContent='Login';}});
+</script>
+</body>
+</html>
